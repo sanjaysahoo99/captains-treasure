@@ -13,7 +13,7 @@ const menu = [
   { name: "My Territory", icon: MapPin },
   { name: "Treasure Collection", icon: Trophy },
   { name: "Fitness Island", icon: Dumbbell },
-  { name: "Gaming Deck", icon: Gamepad2 },
+  { name: "TECH Deck", icon: Code2 },
   { name: "Physical Stats", icon: Activity },
   { name: "Instagram Port", icon: Camera },
   { name: "Music Island", icon: Music },
@@ -40,7 +40,7 @@ const cards = [
     icon: "💪"
   },
   {
-    name: "Gaming Deck",
+    name: "Tech Deck",
     desc: "Enter the game. Own the battlefield",
     image: "/images/game.jpeg",
     icon: "🎮"
@@ -54,7 +54,7 @@ const cards = [
   {
     name: "Instagram Port",
     desc: "Moments worth sharing, memories worth keeping",
-    image: "/images/insta.png",
+    image: "/images/in2.png",
     icon: "📸"
   },
   {
@@ -117,6 +117,8 @@ function App() {
 
   const isDashboard = active === "Captain's Dashboard";
   const isTreasure = active === "Treasure Collection";
+  const isIdentity = active === "Captain's Identity";
+  const isInstagram = active === "Instagram Port";
 
   const filteredCards = cards.filter(card =>
     card.name.toLowerCase().includes(search.toLowerCase())
@@ -213,30 +215,6 @@ function App() {
               <div className="welcome-ship"><Ship size={110} /></div>
             </div>
 
-            <div className="stats-grid">
-              <div className="stat-card">
-                <Anchor />
-                <div><small>Exploration Level</small><h3>Lv. 24</h3>
-                  <div className="progress"><span /></div>
-                </div>
-              </div>
-
-              <div className="stat-card">
-                <Trophy />
-                <div><small>Treasure Found</small><h3>9 / 10</h3></div>
-              </div>
-
-              <div className="stat-card">
-                <Activity />
-                <div><small>Fitness Streak</small><h3>12 Days 🔥</h3></div>
-              </div>
-
-              <div className="stat-card">
-                <Gamepad2 />
-                <div><small>Gaming Hours</small><h3>48.5 hrs</h3></div>
-              </div>
-            </div>
-
             <div className="gallery-heading">
               <div>
                 <small>DISCOVER YOUR WORLD</small>
@@ -271,54 +249,267 @@ function App() {
           </section>
         ) : (
           <section className="inside-page">
-            <div className="page-kicker"><Waves size={17} /> CAPTAIN'S LOGBOOK</div>
-            <h2>{active}<span>.</span></h2>
 
-            {isTreasure ? (
-              selected ? (
-                <div className="drink-detail">
-                  <img src={selected.image} alt={selected.name} />
-                  <div>
-                    <small>CAPTAIN'S FAVOURITE</small>
-                    <h3>{selected.name}</h3>
-                    <p>{selected.description}</p>
-                    <p>Category: {selected.category}</p>
-                    <div className="drink-rating"><Star fill="currentColor" /> {selected.rating}</div>
-                    <button className="gold-button" onClick={() => setSelected(null)}>
-                      ← Back to collection
-                    </button>
-                  </div>
-                </div>
-              ) : (
-                <div className="card-grid drink-grid">
-                  {drinks.map(drink => (
-                    <button
-                      className="destination-card"
-                      key={drink.name}
-                      onClick={() => setSelected(drink)}
-                    >
-                      <img src={drink.image} alt={drink.name} />
-                      <div className="card-shade" />
-                      <div className="card-content">
-                        <h3>{drink.name}</h3>
-                        <p>{drink.category}</p>
-                      </div>
-                      <span className="card-arrow">→</span>
-                    </button>
-                  ))}
-                </div>
-              )
-            ) : (
-              <div className="coming-soon">
-                <div>⚓</div>
-                <h3>This island awaits exploration.</h3>
-                <p>We'll add your personal collection here next.</p>
-                <button className="gold-button" onClick={() => setActive("Captain's Dashboard")}>
-                  Return to Dashboard
-                </button>
-              </div>
-            )}
-          </section>
+  <div className="page-kicker">
+    <Waves size={17} /> CAPTAIN'S PERSONAL LOGBOOK
+  </div>
+
+  {isIdentity ? (
+
+    <div className="identity-page">
+
+      {/* HERO SECTION */}
+      <div className="identity-hero">
+
+        <div className="identity-intro">
+          <span className="identity-label">⚓ WELCOME TO CAPTAIN'S DETAILS</span>
+
+          <h1>
+            Hey, I'm <span>Sanjay Kumar Sahoo</span>
+          </h1>
+
+           <br></br>
+
+          <p>
+            The Captain Behind Captain's Treasure.<br></br>
+            A little introduction about me and my journey.
+          </p>
+
+          <div className="identity-location">
+            <MapPin size={18} />
+            Present Hunting: Bhubaneswar, Odisha, India
+          </div>
+        </div>
+
+        <div className="identity-photo">
+          <img src="/images/in.jpeg" alt="Captain Sanjay" />
+        </div>
+
+      </div>
+
+
+      {/* ABOUT ME */}
+      <div className="identity-section">
+        <div className="identity-heading">
+          <span>📖</span>
+          <div>
+            <small>THE STORY BEHIND THE CAPTAIN</small>
+            <h2>About Me</h2>
+          </div>
+        </div>
+
+       <p className="identity-description">
+  Hey! I'm Sanjay Kumar Sahoo, a fun-loving and adventurous person
+  who believes life is all about experiences, challenges and making
+  unforgettable memories. I love sports, fitness and spending time
+  at the gym. Staying active, pushing my limits and trying new things
+  keep me motivated. Whether it's playing sports, exploring new
+  places, enjoying music or simply having a good time with friends,
+  I love making every moment count. Welcome to my little world!
+</p>
+      </div>
+
+
+      {/* PERSONAL DETAILS */}
+      <div className="identity-section">
+        <div className="identity-heading">
+          <span>🧭</span>
+          <div>
+            <small>GET TO KNOW ME</small>
+            <h2>Personal Details</h2>
+          </div>
+        </div>
+
+        <div className="identity-grid">
+
+          <div className="identity-card">
+            <span>👤</span>
+            <small>FULL NAME</small>
+            <h3>Sanjay Kumar Sahoo</h3>
+          </div>
+
+          <div className="identity-card">
+            <span>📅</span>
+            <small>BIRTH DAY</small>
+            <h3>15th JAN</h3>
+          </div>
+
+          <div className="identity-card">
+            <span>🌍</span>
+            <small>COUNTRY</small>
+            <h3>India</h3>
+          </div>
+
+          <div className="identity-card">
+            <span>⚓</span>
+            <small>NICKNAME</small>
+            <h3>Babu</h3>
+          </div>
+
+        </div>
+      </div>
+
+
+      {/* FAVOURITES */}
+      <div className="identity-section">
+        <div className="identity-heading">
+          <span>❤️</span>
+          <div>
+            <small>THINGS I LOVE</small>
+            <h2>My Favourites</h2>
+          </div>
+        </div>
+
+        <div className="identity-grid">
+
+          <div className="identity-card">
+            <span>🍕</span>
+            <small>FAVOURITE FOOD</small>
+            <h3>ANYTHING ON CHICKEN</h3>
+          </div>
+
+          <div className="identity-card">
+            <span>🥤</span>
+            <small>FAVOURITE DRINK</small>
+            <h3>REDBULL COLD BREW </h3>
+          </div>
+
+          <div className="identity-card">
+            <span>🎵</span>
+            <small>FAVOURITE MUSIC</small>
+            <h3>AFTER DARK ,
+              YOU'R NOT HERE I REALLY MISS U , SOLANCE
+            </h3>
+          </div>
+
+          <div className="identity-card">
+            <span>🎮</span>
+            <small>FAVOURITE MOVIE</small>
+            <h3>THE SHAWSHANK REDEMPTION</h3>
+          </div>
+
+        </div>
+      </div>
+
+
+      {/* BEYOND THE HORIZON */}
+      <div className="identity-section">
+        <div className="identity-heading">
+          <span>🌊</span>
+          <div>
+            <small>MY WORLD OUTSIDE THE ORDINARY</small>
+            <h2>Beyond the Horizon</h2>
+          </div>
+        </div>
+
+        <div className="horizon-grid">
+          <div>💪 <span>Fitness</span></div>
+          <div>🎮 <span>Gaming</span></div>
+          <div>🎧 <span>Music</span></div>
+          <div>🌍 <span>Exploring</span></div>
+        </div>
+      </div>
+
+
+      {/* CAPTAIN'S PHILOSOPHY */}
+      <div className="captain-quote">
+        <span>⚓ CAPTAIN'S PHILOSOPHY</span>
+        <h2>"Every journey begins with the courage to explore."</h2>
+        <p>— Captain Sanjay</p>
+      </div>
+
+    </div>
+
+  ) : isTreasure ? (
+
+    selected ? (
+      <div className="drink-detail">
+        <img src={selected.image} alt={selected.name} />
+        <div>
+          <small>CAPTAIN'S FAVOURITE</small>
+          <h3>{selected.name}</h3>
+          <p>{selected.description}</p>
+          <p>Category: {selected.category}</p>
+          <div className="drink-rating">
+            <Star fill="currentColor" /> {selected.rating}
+          </div>
+          <button className="gold-button" onClick={() => setSelected(null)}>
+            ← Back to collection
+          </button>
+        </div>
+      </div>
+    ) : (
+      <div className="card-grid drink-grid">
+        {drinks.map(drink => (
+          <button
+            className="destination-card"
+            key={drink.name}
+            onClick={() => setSelected(drink)}
+          >
+            <img src={drink.image} alt={drink.name} />
+            <div className="card-shade" />
+            <div className="card-content">
+              <h3>{drink.name}</h3>
+              <p>{drink.category}</p>
+            </div>
+            <span className="card-arrow">→</span>
+          </button>
+        ))}
+      </div>
+    )
+
+  ) : isInstagram ? (
+
+    <div className="instagram-page">
+
+      <div className="instagram-profile">
+
+        <img
+          src="/images/insta.png"
+          alt="My Instagram"
+          className="instagram-image"
+        />
+
+        <div className="instagram-info">
+          <span>📸 MY SOCIAL WORLD</span>
+          <h2>Follow My Journey</h2>
+
+          <p>
+            A glimpse of my life, favourite moments,
+            adventures and memories.
+          </p>
+
+          <a
+            href="https://www.instagram.com/sanjay_fr_/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="instagram-button"
+          >
+            📷 Visit My Instagram ↗
+          </a>
+        </div>
+
+      </div>
+
+    </div>
+
+  ) : (
+
+    <div className="coming-soon">
+      <div>⚓</div>
+      <h3>This island awaits exploration.</h3>
+      <p>We'll add your personal collection here next.</p>
+      <button
+        className="gold-button"
+        onClick={() => setActive("Captain's Dashboard")}
+      >
+        Return to Dashboard
+      </button>
+    </div>
+
+  )}
+
+</section>
         )}
 
         <footer>✦ CRAFTED FOR THE CAPTAIN ✦ SAIL BEYOND THE ORDINARY</footer>

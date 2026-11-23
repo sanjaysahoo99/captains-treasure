@@ -1,3 +1,11 @@
+html,
+body,
+#root {
+  width: 100%;
+  min-height: 100%;
+  margin: 0;
+  padding: 0;
+}
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&display=swap');
 
 :root {
@@ -12,23 +20,23 @@
 * { box-sizing: border-box; margin: 0; }
 
 body {
+  width: 100%;
   min-width: 320px;
   min-height: 100vh;
+  overflow-x: hidden;
   background: #031522;
 }
-
 button, input { font: inherit; }
 button { color: inherit; cursor: pointer; }
 
 .app-shell {
+  width: 100%;
   min-height: 100vh;
+  margin: 0;
+  padding: 0;
   display: grid;
   grid-template-columns: 260px minmax(0, 1fr);
-  background:
-    linear-gradient(90deg, rgba(1,13,23,.92), rgba(2,24,38,.82)),
-    url('https://images.unsplash.com/photo-1518837695005-2083093ee35b?w=2000') center/cover fixed;
 }
-
 /* SIDEBAR */
 
 .sidebar {
@@ -130,7 +138,8 @@ button { color: inherit; cursor: pointer; }
 
 .main-content {
   min-width: 0;
-  padding: 0 30px;
+  width: 100%;
+  padding: 0 15px;
   background: linear-gradient(180deg, rgba(1,19,32,.36), rgba(1,16,28,.75));
 }
 
@@ -551,4 +560,279 @@ footer {
 
 @media(max-width:360px) {
   .card-grid { grid-template-columns: 1fr; }
+}
+/* CAPTAIN IDENTITY PAGE */
+
+.identity-page {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  padding-bottom: 40px;
+}
+
+.identity-hero {
+  min-height: 330px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+  padding: 30px;
+  border: 1px solid rgba(215, 175, 91, 0.3);
+  border-radius: 20px;
+  background: linear-gradient(120deg, #061b30, #092b42);
+  overflow: hidden;
+}
+
+.identity-intro {
+  flex: 1;
+}
+
+.identity-label,
+.captain-quote span {
+  color: #e8bd64;
+  font-size: 12px;
+  letter-spacing: 2px;
+  font-weight: bold;
+}
+
+.identity-intro h1 {
+  font-size: clamp(30px, 4vw, 52px);
+  color: #fff;
+  margin: 20px 0 10px;
+}
+
+.identity-intro h1 span {
+  color: #e8bd64;
+}
+
+.identity-intro h2 {
+  color: #e8bd64;
+  font-size: 22px;
+}
+
+.identity-intro p {
+  color: #c4d2dc;
+  line-height: 1.8;
+  max-width: 480px;
+}
+
+.identity-location {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #e8bd64;
+  background: rgba(255,255,255,0.06);
+  padding: 12px 15px;
+  border-radius: 30px;
+  margin-top: 15px;
+  font-size: 13px;
+}
+
+.identity-photo {
+  width: 260px;
+  height: 280px;
+  flex-shrink: 0;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 2px solid #c99c4c;
+}
+
+.identity-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.identity-section {
+  padding: 25px;
+  border: 1px solid rgba(215, 175, 91, 0.22);
+  border-radius: 18px;
+  background: rgba(7, 30, 47, 0.75);
+}
+
+.identity-heading {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 22px;
+}
+
+.identity-heading > span {
+  font-size: 28px;
+}
+
+.identity-heading small {
+  color: #d5ae61;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+.identity-heading h2 {
+  color: #fff;
+  margin-top: 5px;
+  font-size: 24px;
+}
+
+.identity-description {
+  color: #c4d2dc;
+  line-height: 1.8;
+}
+
+.identity-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px;
+}
+
+.identity-card {
+  padding: 20px;
+  border-radius: 14px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(215, 175, 91, 0.15);
+}
+
+.identity-card > span {
+  display: block;
+  font-size: 25px;
+  margin-bottom: 12px;
+}
+
+.identity-card small {
+  color: #d5ae61;
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+.identity-card h3 {
+  color: #fff;
+  font-size: 16px;
+  margin-top: 8px;
+}
+
+.horizon-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+.horizon-grid div {
+  padding: 20px 10px;
+  text-align: center;
+  border-radius: 12px;
+  background: rgba(255,255,255,0.05);
+  color: #e8bd64;
+  font-size: 24px;
+}
+
+.horizon-grid span {
+  display: block;
+  color: #fff;
+  font-size: 13px;
+  margin-top: 10px;
+}
+
+.captain-quote {
+  text-align: center;
+  padding: 40px 25px;
+  border-radius: 18px;
+  border: 1px solid rgba(215, 175, 91, 0.35);
+  background: linear-gradient(120deg, #102c40, #061725);
+}
+
+.captain-quote h2 {
+  color: #fff;
+  font-family: Georgia, serif;
+  font-size: clamp(20px, 3vw, 30px);
+  margin: 20px 0;
+}
+
+.captain-quote p {
+  color: #e8bd64;
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 700px) {
+  .identity-hero {
+    flex-direction: column-reverse;
+    align-items: flex-start;
+  }
+
+  .identity-photo {
+    width: 100%;
+    height: 280px;
+  }
+
+  .identity-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .horizon-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* INSTAGRAM PORT */
+
+.instagram-page {
+  padding: 20px 0;
+}
+
+.instagram-profile {
+  display: flex;
+  align-items: center;
+  gap: 35px;
+  padding: 30px;
+  border-radius: 20px;
+  background: linear-gradient(120deg, #10283d, #071725);
+  border: 1px solid rgba(215, 175, 91, 0.3);
+}
+
+.instagram-image {
+  width: 220px;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 18px;
+  border: 2px solid #d5ae61;
+}
+
+.instagram-info span {
+  color: #e8bd64;
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+
+.instagram-info h2 {
+  color: white;
+  font-size: 30px;
+  margin: 15px 0;
+}
+
+.instagram-info p {
+  color: #c4d2dc;
+  line-height: 1.7;
+}
+
+.instagram-button {
+  display: inline-block;
+  margin-top: 18px;
+  padding: 13px 22px;
+  border-radius: 10px;
+  background: linear-gradient(120deg, #b88635, #e8bd64);
+  color: #071725;
+  font-weight: bold;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.instagram-button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 5px 20px rgba(232, 189, 100, 0.3);
+}
+
+@media (max-width: 650px) {
+  .instagram-profile {
+    flex-direction: column;
+    text-align: center;
+  }
 }
