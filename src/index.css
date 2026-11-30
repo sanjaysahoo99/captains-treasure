@@ -109,3 +109,22 @@ code {
   padding: 4px 8px;
   background: var(--code-bg);
 }
+/* Instagram section – match LinkedIn design */
+.instagram-page > .instagram-profile:first-child {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+}
+
+.instagram-page > .instagram-profile:first-child .instagram-image {
+  width: 344px;
+  height: 344px;
+  min-width: 344px;
+  object-fit: cover;
+  border-radius: 24px;
+}
+
+.instagram-page > .instagram-profile:first-child .instagram-info {
+  flex: 1;
+  text-align: center;
+}
